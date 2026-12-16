@@ -1,4 +1,3 @@
-
 #include "lab5.h"
 
 #include <cstdlib>
@@ -11,6 +10,8 @@ int main() {
   int choice;
 
   do {
+    std::cout << "\n===== ЛАБОРАТОРНАЯ РАБОТА №5 =====\n";
+    std::cout << "Вариант 9\n";
     std::cout << "1. Бинарный файл\n";
     std::cout << "2. Матрица из бинарного файла\n";
     std::cout << "3. Информация об игрушках\n";

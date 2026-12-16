@@ -1,4 +1,3 @@
-
 #include "lab5.h"
 
 #include <cmath>
@@ -44,7 +43,7 @@ void Lab5::show_binary_file(const std::string& filename) {
 void Lab5::task_1(const std::string& source,
                   const std::string& result, int k) {
   if (k == 0) {
-    std::cout << "k не должно быть равно нулю.\n";
+    std::cout << "Число k не должно быть равно нулю.\n";
     return;
   }
 
@@ -132,11 +131,11 @@ void Lab5::fill_toys_file(const std::string& filename) {
   }
 
   Toy toys[] = {
-      {"Ball", 300, 2, 5},
-      {"Doll", 700, 3, 8},
-      {"Car", 450, 2, 6},
-      {"Constructor", 1200, 5, 12},
-      {"Rattle", 250, 0, 2}
+      {"Мяч", 300, 2, 5},
+      {"Кукла", 700, 3, 8},
+      {"Машинка", 450, 2, 6},
+      {"Конструктор", 1200, 5, 12},
+      {"Погремушка", 250, 0, 2}
   };
 
   for (const Toy& toy : toys) {
@@ -162,7 +161,7 @@ void Lab5::task_3(const std::string& filename) {
               << ", возраст: " << toy.min_age
               << "-" << toy.max_age << '\n';
 
-    if (std::strcmp(toy.name, "Ball") != 0 &&
+    if (std::strcmp(toy.name, "Мяч") != 0 &&
         toy.min_age <= 3 && toy.max_age >= 3) {
       found = true;
     }
@@ -279,10 +278,10 @@ void Lab5::fill_lines_file(const std::string& filename) {
     return;
   }
 
-  file << "Mama\n";
-  file << "Papa\n";
-  file << "Cat\n";
-  file << "Home\n";
+  file << "Мама\n";
+  file << "Папа\n";
+  file << "Кошка\n";
+  file << "Дом\n";
 }
 
 void Lab5::task_6(const std::string& source,
@@ -303,7 +302,20 @@ void Lab5::task_6(const std::string& source,
     std::cout << line << '\n';
 
     if (!line.empty()) {
-      output << line[0] << '\n';
+      unsigned char first = line[0];
+      int length = 1;
+
+      if ((first & 0x80) == 0) {
+        length = 1;
+      } else if ((first & 0xE0) == 0xC0) {
+        length = 2;
+      } else if ((first & 0xF0) == 0xE0) {
+        length = 3;
+      } else {
+        length = 4;
+      }
+
+      output << line.substr(0, length) << '\n';
     } else {
       output << '\n';
     }

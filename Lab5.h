@@ -1,4 +1,3 @@
-
 #ifndef LAB5_LAB5_H_
 #define LAB5_LAB5_H_
 
